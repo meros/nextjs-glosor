@@ -60,7 +60,7 @@ test.describe('lists and words', () => {
 
     await page.getByRole('button', { name: 'Fler val för listan' }).click();
     await page.getByRole('menuitem', { name: 'Ta bort lista' }).click();
-    await expect(page.getByRole('dialog')).toContainText('Franska v.12');
+    await expect(page.getByRole('dialog', { name: 'Ta bort listan?' })).toContainText('Franska v.12');
     await page.getByRole('button', { name: 'Ta bort', exact: true }).click();
     await expect(page.getByRole('combobox', { name: 'Gloslista' })).toHaveValue('Tyska');
   });
